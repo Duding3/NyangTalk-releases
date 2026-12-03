@@ -12,10 +12,10 @@
   <title>냥톡. 초대전용 개인톡</title>
   <meta name="description" content="냥톡은 초대 전용 개인 메신저예요. Windows용 설치 파일을 받아 보세요.">
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/boot.js"></script>
-  <script src="config.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=0.1.5">
+  <script src="js/boot.js?v=0.1.5"></script>
+  <script src="config.js?v=0.1.5" defer></script>
+  <script src="js/main.js?v=0.1.5" defer></script>
 </head>
 <body>
   <!-- 발바닥 한 번만 정의해 두고 여기저기에서 가져다 써요 -->
@@ -86,7 +86,7 @@
           <a class="pill pill-big" data-download href="#"><svg class="paw" aria-hidden="true"><use href="#paw"/></svg>Windows용 다운로드</a>
         </div>
         <p id="download-meta" class="meta">버전 0.1.1 (시험판) · 약 116MB · Windows 10/11</p>
-        <p class="help-line">설치할 때 파란 경고창이 뜨나요? <button type="button" class="theme-inline help-open" data-help-open aria-haspopup="dialog" aria-controls="help-dialog"><svg class="theme-ico" aria-hidden="true" focusable="false"><use href="#megaphone"/></svg>참고</button></p>
+        <p class="help-line">설치할 때 파란 경고창이 떠요. <button type="button" class="theme-inline help-open" data-help-open aria-haspopup="dialog" aria-controls="help-dialog"><svg class="theme-ico" aria-hidden="true" focusable="false"><use href="#megaphone"/></svg>참고</button></p>
       </div>
       <div class="hero-shot hang" data-reveal>
         <img class="hang-cat" src="assets/img/mascot-peek.png" alt="" width="120" height="120">
@@ -150,11 +150,15 @@
       <div class="faq">
         <details class="card" data-reveal>
           <summary>Windows가 설치를 막아요</summary>
-          <p>아직 설치 파일에 코드 서명을 하지 않아서 “Windows의 PC 보호” 창이 뜰 수 있어요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 눌러 계속하면 돼요</p>
+          <p>아직 설치 파일에 인증서 서명이 없어서 “Windows의 PC 보호” 창이 떠요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 눌러 계속하면 돼요</p>
         </details>
         <details class="card" data-reveal>
           <summary>초대 코드는 어떻게 받나요?</summary>
           <p>냥톡을 쓰는 친구가 앱의 [친구 초대]에서 링크를 만들어 보내줘요</p>
+        </details>
+        <details class="card" data-reveal>
+          <summary>어떤 메일로 가입할 수 있나요?</summary>
+          <p>지금은 일반 메일(gmail, 네이버, 다음, 카카오, 네이트, 아이클라우드, 아웃룩 등)로만 가입할 수 있어요. 가입할 때 메일을 두 번 입력해요</p>
         </details>
         <details class="card" data-reveal>
           <summary>휴대폰에서도 쓸 수 있나요?</summary>
@@ -170,6 +174,7 @@
       <button type="button" class="help-x" data-help-close autofocus aria-label="닫기"><svg class="theme-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <h2 id="help-title">파란 경고창이 떠도 괜찮아요</h2>
       <p class="help-why">냥톡 설치 파일은 아직 인증서 서명이 없어서 Windows가 처음 보는 앱이라고 알려줘요</p>
+      <p class="help-note">(인증서 서명은 비싸요)</p>
       <ol class="help-steps">
         <li>
           <p class="help-step"><span class="step-no">1</span><span><b>추가 정보</b>를 눌러요</span></p>

@@ -9,7 +9,7 @@
 const DOWNLOAD_URL = "https://github.com/Duding3/NyangTalk-releases/releases/latest/download/NyangTalk-Setup.exe";
 
 // 첫 화면 버튼 아래에 보이는 표기(새 버전을 올릴 때 같이 바꿔요).
-const VERSION_LABEL = "버전 0.1.4";
+const VERSION_LABEL = "버전 0.1.5";
 const SIZE_LABEL = "약 116MB";
 
 // 앱 열기 주소. 정식판은 nyangtalk://, 시험판은 nyangtalk-test:// 예요(같은 PC에 둘이 있어도 서로 가로채지 않아요).
