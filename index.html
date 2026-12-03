@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 외부 주소 없음: 글꼴·이미지·스크립트 모두 이 폴더 안 파일만 써요. 쿠키·분석·추적 없음. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F0E6D8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1B21" media="(prefers-color-scheme: dark)">
+  <title>냥톡 · 초대받은 친구끼리 쓰는 고양이 메신저</title>
+  <meta name="description" content="냥톡은 초대받은 친구끼리 고양이 말풍선으로 수다 떠는 작은 메신저예요. Windows용 설치 파일을 받아 보세요.">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+  <script src="config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 발바닥 한 번만 정의해 두고 여기저기에서 가져다 써요 -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="paw" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="42" rx="15" ry="12"/>
+      <ellipse cx="13" cy="28" rx="6.5" ry="8.5" transform="rotate(-22 13 28)"/>
+      <ellipse cx="25" cy="14" rx="6.5" ry="8.5" transform="rotate(-8 25 14)"/>
+      <ellipse cx="39" cy="14" rx="6.5" ry="8.5" transform="rotate(8 39 14)"/>
+      <ellipse cx="51" cy="28" rx="6.5" ry="8.5" transform="rotate(22 51 28)"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="냥톡 처음으로">
+      <img src="assets/img/app-icon-256.png" alt="" width="40" height="40">
+      <span>냥톡</span>
+    </a>
+    <a class="pill pill-small" data-download href="#">
+      <svg class="paw" aria-hidden="true"><use href="#paw"/></svg>다운로드
+    </a>
+  </header>
+
+  <main>
+    <!-- 초대장 화면: 주소에 #invite=토큰 이 있을 때만 보여요(js/main.js). 토큰은 서버로 보내지 않아요. -->
+    <section id="invite-card" class="invite-wrap" hidden aria-labelledby="invite-title">
+      <div class="card invite-card hang">
+        <img class="hang-cat" src="assets/img/mascot-peek.png" alt="" width="112" height="112">
+        <div id="invite-ok" hidden>
+          <h1 id="invite-title">냥톡 초대장이 왔어요</h1>
+          <p class="lead">친구가 냥톡에 초대했어요. 냥톡이 설치돼 있으면 아래 버튼으로 바로 열어요</p>
+          <div class="actions">
+            <a id="invite-open" class="pill" href="#"><svg class="paw" aria-hidden="true"><use href="#paw"/></svg>냥톡에서 열기</a>
+            <a class="pill pill-soft" data-download href="#">냥톡이 아직 없어요 · 다운로드</a>
+          </div>
+          <div class="code-box">
+            <span class="code-label">초대 코드</span>
+            <code id="invite-code" class="code"></code>
+            <button id="invite-copy" class="pill pill-soft pill-small" type="button">코드 복사</button>
+          </div>
+          <p id="invite-copy-status" class="status" role="status"></p>
+          <p class="note">앱이 열리지 않으면 냥톡을 설치한 뒤 [초대 코드로 가입]에 코드를 붙여 넣어도 돼요. 초대 링크는 보통 한 번만, 정해진 시간 안에만 쓸 수 있어요</p>
+        </div>
+        <div id="invite-bad" hidden>
+          <h1>초대 링크를 읽지 못했어요</h1>
+          <p class="lead">링크가 중간에 잘렸을 수 있어요. 보낸 친구에게 초대 링크를 다시 받아 주세요</p>
+          <div class="actions"><a class="pill pill-soft" data-download href="#">다운로드</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <svg class="paw-deco d1" aria-hidden="true"><use href="#paw"/></svg>
+      <div class="hero-copy" data-reveal>
+        <img class="hero-icon" src="assets/img/app-icon-256.png" alt="냥톡 앱 아이콘" width="112" height="112">
+        <h1>냥톡</h1>
+        <p class="lead">초대받은 친구끼리 고양이 말풍선으로 수다 떠는 작은 메신저</p>
+        <div class="actions">
+          <a class="pill pill-big" data-download href="#"><svg class="paw" aria-hidden="true"><use href="#paw"/></svg>Windows용 다운로드</a>
+        </div>
+        <p id="download-meta" class="meta">버전 0.1.1 (시험판) · 약 116MB · Windows 10/11</p>
+        <p class="note">냥톡은 초대제예요. 친구에게 초대 링크를 받아 가입해요</p>
+      </div>
+      <div class="hero-shot hang" data-reveal>
+        <img class="hang-cat" src="assets/img/mascot-peek.png" alt="" width="120" height="120">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/img/hero-dark.png">
+          <img class="shot" src="assets/img/hero-light.png" alt="냥톡 채팅 목록 화면" width="454" height="753">
+        </picture>
+      </div>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="features-title">
+      <h2 id="features-title" data-reveal>냥톡은 이런 메신저예요</h2>
+      <div class="grid features">
+        <article class="card bubble hang" data-reveal>
+          <img class="hang-cat" src="assets/img/mascot-peek.png" alt="" width="96" height="96">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/chat-dark.png">
+            <img class="shot shot-crop" src="assets/img/chat-light.png" alt="고양이가 말풍선에 매달린 채팅 화면" width="436" height="648" loading="lazy">
+          </picture>
+          <h3>고양이가 매달린 말풍선</h3>
+          <p>말풍선 위에 고양이가 앞발을 걸치고 있어요</p>
+        </article>
+        <article class="card bubble" data-reveal>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/window-dark.png">
+            <img class="shot shot-crop" src="assets/img/window-light.png" alt="대화마다 따로 열린 채팅창" width="420" height="640" loading="lazy">
+          </picture>
+          <h3>대화마다 따로 열리는 채팅창</h3>
+          <p>여러 대화를 나란히 띄워 놓고 이야기해요</p>
+        </article>
+        <article class="card bubble" data-reveal>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/stickers-dark.png">
+            <img class="shot shot-crop" src="assets/img/stickers-light.png" alt="냥모지 이모티콘 목록" width="340" height="712" loading="lazy">
+          </picture>
+          <h3>냥모지</h3>
+          <p>고양이 이모티콘을 크게 보낼 수 있어요</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="section" aria-labelledby="how-title">
+      <h2 id="how-title" data-reveal>가입은 세 걸음이면 돼요</h2>
+      <ol class="grid steps">
+        <li class="card step" data-reveal>
+          <span class="step-no">1</span>
+          <img class="step-art" src="assets/img/mascot-laptop.png" alt="" width="128" height="128" loading="lazy">
+          <h3>설치하기</h3>
+          <p>설치 파일을 받아 실행해요</p>
+        </li>
+        <li class="card step" data-reveal>
+          <span class="step-no">2</span>
+          <img class="step-art" src="assets/img/mascot-phone.png" alt="" width="128" height="128" loading="lazy">
+          <h3>초대 받기</h3>
+          <p>친구에게 초대 링크나 코드를 받아요</p>
+        </li>
+        <li class="card step" data-reveal>
+          <span class="step-no">3</span>
+          <img class="step-art" src="assets/img/mascot-success.png" alt="" width="128" height="128" loading="lazy">
+          <h3>가입하기</h3>
+          <p>[초대 코드로 가입]에 코드를 적으면 끝이에요</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-reveal>자주 묻는 것</h2>
+      <div class="faq">
+        <details class="card" data-reveal>
+          <summary>Windows가 설치를 막아요</summary>
+          <p>아직 설치 파일에 코드 서명을 하지 않아서 “Windows의 PC 보호” 창이 뜰 수 있어요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 눌러 계속하면 돼요</p>
+        </details>
+        <details class="card" data-reveal>
+          <summary>초대 코드는 어떻게 받나요?</summary>
+          <p>냥톡을 쓰는 친구가 앱의 [친구 초대]에서 링크를 만들어 보내줘요</p>
+        </details>
+        <details class="card" data-reveal>
+          <summary>휴대폰에서도 쓸 수 있나요?</summary>
+          <p>휴대폰 앱은 준비 중이에요. 지금은 Windows용만 받을 수 있어요</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-links"><a href="privacy/">개인정보처리방침</a><span class="soon">문의 · 준비 중</span></p>
+  </footer>
+</body>
+</html>
