@@ -75,12 +75,12 @@
         <img class="hero-icon" src="assets/img/app-icon-256.png" alt="냥톡 앱 아이콘" width="112" height="112">
         <h1>냥톡</h1>
         <p class="lead">초대 전용 개인 메신저</p>
+        <p class="lead-sub">냥톡은 초대제예요. 친구에게 초대 링크를 받아 가입해요</p>
         <div class="actions">
           <a class="pill pill-big" data-download href="#"><svg class="paw" aria-hidden="true"><use href="#paw"/></svg>Windows용 다운로드</a>
         </div>
         <p id="download-meta" class="meta">버전 0.1.1 (시험판) · 약 116MB · Windows 10/11</p>
-        <p class="note">냥톡은 초대제예요. 친구에게 초대 링크를 받아 가입해요</p>
-        <p class="theme-hint">냥톡 앱에서도 라이트·다크 모드를 고를 수 있어요. 여기서 눌러 보세요 <button type="button" class="theme-inline" data-theme-toggle aria-label="다크 모드로"><svg class="theme-ico to-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="theme-ico to-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-theme-label>다크로 보기</span></button></p>
+        <p class="help-line">설치할 때 파란 경고창이 뜨나요? <button type="button" class="theme-inline help-open" data-help-open aria-haspopup="dialog" aria-controls="help-dialog">참고</button></p>
       </div>
       <div class="hero-shot hang" data-reveal>
         <img class="hang-cat" src="assets/img/mascot-peek.png" alt="" width="120" height="120">
@@ -98,12 +98,14 @@
           <img class="shot shot-crop for-dark" src="assets/img/chat-dark.png" alt="" aria-hidden="true" width="436" height="648" loading="lazy">
           <h3>고양이가 매달린 말풍선</h3>
           <p>말풍선 위에 고양이가 앞발을 걸치고 있어요</p>
+          <small class="feature-note">대화마다 창이 따로 열려서, 여러 대화를 나란히 띄울 수 있어요</small>
         </article>
         <article class="card bubble" data-reveal>
-          <img class="shot shot-crop for-light" src="assets/img/window-light.png" alt="대화마다 따로 열린 채팅창" width="420" height="640" loading="lazy">
+          <img class="shot shot-crop for-light" src="assets/img/window-light.png" alt="라이트와 다크, 두 가지 모양의 채팅창" width="420" height="640" loading="lazy">
           <img class="shot shot-crop for-dark" src="assets/img/window-dark.png" alt="" aria-hidden="true" width="420" height="640" loading="lazy">
-          <h3>대화마다 따로 열리는 채팅창</h3>
-          <p>여러 대화를 나란히 띄워 놓고 이야기해요</p>
+          <h3>라이트·다크 모드</h3>
+          <p>밝은 크림색과 차분한 보라색 중에 골라요</p>
+          <button type="button" class="theme-inline" data-theme-toggle aria-label="다크 모드로"><svg class="theme-ico to-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="theme-ico to-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-theme-label>다크로 보기</span></button>
         </article>
         <article class="card bubble" data-reveal>
           <img class="shot shot-crop for-light" src="assets/img/stickers-light.png" alt="냥모지 이모티콘 목록" width="340" height="712" loading="lazy">
@@ -156,6 +158,31 @@
       </div>
     </section>
   </main>
+
+  <!-- 설치할 때 뜨는 Windows 보호 창 안내. 누르면 열리는 대화 상자(닫기 버튼·Esc·바깥 누르기로 닫혀요). 동그라미는 그림 위에 얹은 CSS예요(그림은 그대로). -->
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="help-card">
+      <h2 id="help-title">파란 경고창이 떠도 괜찮아요</h2>
+      <p class="help-why">냥톡 설치 파일은 아직 인증서 서명이 없어서 Windows가 처음 보는 앱이라고 알려줘요</p>
+      <ol class="help-steps">
+        <li>
+          <p class="help-step"><span class="step-no">1</span><span><b>추가 정보</b>를 눌러요</span></p>
+          <div class="help-shot">
+            <img src="assets/img/smartscreen-1.png" alt="Windows의 PC 보호 창. 왼쪽 위 설명 아래에 추가 정보 링크가 있어요" width="521" height="491" loading="lazy">
+            <span class="help-mark mark-more" aria-hidden="true"></span>
+          </div>
+        </li>
+        <li>
+          <p class="help-step"><span class="step-no">2</span><span><b>실행</b>을 눌러요</span></p>
+          <div class="help-shot">
+            <img src="assets/img/smartscreen-2.png" alt="추가 정보를 누르면 오른쪽 아래에 실행과 실행 안 함 버튼이 나와요" width="520" height="488" loading="lazy">
+            <span class="help-mark mark-run" aria-hidden="true"></span>
+          </div>
+        </li>
+      </ol>
+      <button type="button" class="pill pill-soft help-close" data-help-close autofocus>닫기</button>
+    </div>
+  </dialog>
 
   <footer class="footer">
     <p class="footer-links"><a href="privacy/">개인정보처리방침</a><span class="soon">문의 · 준비 중</span></p>

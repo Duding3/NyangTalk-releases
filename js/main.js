@@ -103,6 +103,25 @@
   if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", function () { if (!root.getAttribute("data-theme")) paintThemeButtons(); });
   paintThemeButtons();
 
+  // [참고] 대화 상자: 열면 닫기 버튼에 포커스가 가고, 닫으면 열었던 버튼으로 돌아와요(showModal이 해 줘요). Esc는 기본 동작이고, 바깥(어두운 부분)을 누르거나 닫기 버튼을 눌러도 닫혀요.
+  var helpDialog = document.getElementById("help-dialog");
+  var helpOpeners = document.querySelectorAll("[data-help-open]");
+  if (helpDialog && helpOpeners.length) {
+    for (var ho = 0; ho < helpOpeners.length; ho += 1) {
+      helpOpeners[ho].addEventListener("click", function () {
+        if (typeof helpDialog.showModal === "function") { helpDialog.showModal(); helpDialog.scrollTop = 0; } // 닫기 버튼에 포커스가 가며 아래로 밀리므로 맨 위(1단계)부터 보여요
+        else helpDialog.setAttribute("open", "");
+      });
+    }
+    helpDialog.addEventListener("click", function (event) {
+      var target = event.target;
+      if (target === helpDialog || (target && target.closest && target.closest("[data-help-close]"))) {
+        if (typeof helpDialog.close === "function") helpDialog.close();
+        else helpDialog.removeAttribute("open");
+      }
+    });
+  }
+
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
