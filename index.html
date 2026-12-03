@@ -26,6 +26,12 @@
       <ellipse cx="17.5" cy="25" rx="6.3" ry="8" transform="rotate(-24 17.5 25)"/>
       <ellipse cx="46.5" cy="25" rx="6.3" ry="8" transform="rotate(24 46.5 25)"/>
     </symbol>
+    <symbol id="megaphone" viewBox="0 0 24 24">
+      <path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L14 18V6L6.5 9.5H4a1 1 0 0 0-1 1z"/>
+      <path d="M7 14.5l1.2 4.5h2.4"/>
+      <path d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/>
+      <path d="M20 7a7 7 0 0 1 0 10"/>
+    </symbol>
   </svg>
 
   <header class="topbar">
@@ -80,7 +86,7 @@
           <a class="pill pill-big" data-download href="#"><svg class="paw" aria-hidden="true"><use href="#paw"/></svg>Windows용 다운로드</a>
         </div>
         <p id="download-meta" class="meta">버전 0.1.1 (시험판) · 약 116MB · Windows 10/11</p>
-        <p class="help-line">설치할 때 파란 경고창이 뜨나요? <button type="button" class="theme-inline help-open" data-help-open aria-haspopup="dialog" aria-controls="help-dialog">참고</button></p>
+        <p class="help-line">설치할 때 파란 경고창이 뜨나요? <button type="button" class="theme-inline help-open" data-help-open aria-haspopup="dialog" aria-controls="help-dialog"><svg class="theme-ico" aria-hidden="true" focusable="false"><use href="#megaphone"/></svg>참고</button></p>
       </div>
       <div class="hero-shot hang" data-reveal>
         <img class="hang-cat" src="assets/img/mascot-peek.png" alt="" width="120" height="120">
@@ -97,8 +103,7 @@
           <img class="shot shot-crop for-light" src="assets/img/chat-light.png" alt="고양이가 말풍선에 매달린 채팅 화면" width="436" height="648" loading="lazy">
           <img class="shot shot-crop for-dark" src="assets/img/chat-dark.png" alt="" aria-hidden="true" width="436" height="648" loading="lazy">
           <h3>고양이가 매달린 말풍선</h3>
-          <p>말풍선 위에 고양이가 앞발을 걸치고 있어요</p>
-          <small class="feature-note">대화마다 창이 따로 열려서, 여러 대화를 나란히 띄울 수 있어요</small>
+          <p>말풍선마다 고양이가 앞발을 걸치고 있고, 대화마다 창이 따로 열려 여러 대화를 나란히 띄울 수 있어요</p>
         </article>
         <article class="card bubble" data-reveal>
           <img class="shot shot-crop for-light" src="assets/img/window-light.png" alt="라이트와 다크, 두 가지 모양의 채팅창" width="420" height="640" loading="lazy">
@@ -162,25 +167,25 @@
   <!-- 설치할 때 뜨는 Windows 보호 창 안내. 누르면 열리는 대화 상자(닫기 버튼·Esc·바깥 누르기로 닫혀요). 동그라미는 그림 위에 얹은 CSS예요(그림은 그대로). -->
   <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
     <div class="help-card">
+      <button type="button" class="help-x" data-help-close autofocus aria-label="닫기"><svg class="theme-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <h2 id="help-title">파란 경고창이 떠도 괜찮아요</h2>
       <p class="help-why">냥톡 설치 파일은 아직 인증서 서명이 없어서 Windows가 처음 보는 앱이라고 알려줘요</p>
       <ol class="help-steps">
         <li>
           <p class="help-step"><span class="step-no">1</span><span><b>추가 정보</b>를 눌러요</span></p>
           <div class="help-shot">
-            <img src="assets/img/smartscreen-1.png" alt="Windows의 PC 보호 창. 왼쪽 위 설명 아래에 추가 정보 링크가 있어요" width="521" height="491" loading="lazy">
+            <img src="assets/img/smartscreen-1-short.png" alt="Windows의 PC 보호 창. 왼쪽 위 설명 아래에 추가 정보 링크가 있어요" width="521" height="216" loading="lazy">
             <span class="help-mark mark-more" aria-hidden="true"></span>
           </div>
         </li>
         <li>
           <p class="help-step"><span class="step-no">2</span><span><b>실행</b>을 눌러요</span></p>
           <div class="help-shot">
-            <img src="assets/img/smartscreen-2.png" alt="추가 정보를 누르면 오른쪽 아래에 실행과 실행 안 함 버튼이 나와요" width="520" height="488" loading="lazy">
+            <img src="assets/img/smartscreen-2-short.png" alt="추가 정보를 누르면 오른쪽 아래에 실행과 실행 안 함 버튼이 나와요" width="520" height="243" loading="lazy">
             <span class="help-mark mark-run" aria-hidden="true"></span>
           </div>
         </li>
       </ol>
-      <button type="button" class="pill pill-soft help-close" data-help-close autofocus>닫기</button>
     </div>
   </dialog>
 

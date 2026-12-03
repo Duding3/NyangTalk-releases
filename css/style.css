@@ -141,20 +141,24 @@ img.for-dark { display: none; }
 .help-line { display: none; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--text-2); font-size: 15px; max-width: 34em; margin: 0; }
 .js-theme .help-line { display: flex; }
 .js-theme .help-open { display: inline-flex; }
-.help-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; color: var(--text); background: var(--panel); border: var(--edge) solid var(--border); border-radius: var(--radius-card); }
+.help-dialog { width: min(900px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; color: var(--text); background: var(--panel); border: var(--edge) solid var(--border); border-radius: var(--radius-card); }
 .help-dialog::backdrop { background: var(--header); opacity: .8; }
 .help-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 20px 20px; }
 .help-card h2 { margin: 0; font-size: 22px; line-height: 1.3; }
 .help-why { margin: 0; color: var(--text-2); font-size: 15px; }
-.help-steps { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.help-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .help-step { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-weight: 700; }
 .help-step .step-no { position: static; flex: none; width: 32px; height: 32px; font-size: 15px; }
 .help-shot { position: relative; }
 .help-shot img { display: block; width: 100%; height: auto; border: 2px solid var(--border); border-radius: 12px; }
 .help-mark { position: absolute; border: 3px solid var(--btn); border-radius: 999px; outline: 2px solid var(--btn-text); pointer-events: none; }
-.mark-more { left: 1.5%; top: 21.5%; width: 15.5%; height: 7%; }
-.mark-run { left: 60.5%; top: 87.5%; width: 14%; height: 9.5%; }
-.help-close { align-self: center; }
+.mark-more { left: 1.5%; top: 51.8%; width: 15.5%; height: 14%; }
+.mark-run { left: 60.5%; top: 77.5%; width: 14%; height: 17.5%; }
+.help-card { position: relative; }
+.help-card h2 { padding-right: 44px; }
+.help-x { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; cursor: pointer; color: var(--text); background: var(--soft); border: 2px solid var(--border); border-radius: 999px; }
+.help-x:hover { background: var(--system); }
+.help-x:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 :root:has(.help-dialog[open]) { overflow: hidden; }
 
 /* ── 알약 버튼: 두껍고 부드러운 테두리, 누르면 살짝 내려가요 ── */
@@ -221,7 +225,6 @@ img.for-dark { display: none; }
 .features .card { display: flex; flex-direction: column; gap: 10px; }
 .features h3, .step h3 { font-size: 20px; line-height: 1.35; font-weight: 800; }
 .features p, .step p, .faq p { color: var(--text-2); }
-.features .feature-note { color: var(--text-2); font-size: 14px; line-height: 1.5; }
 .features .theme-inline { align-self: flex-start; }
 /* 캡처는 위쪽만 보여 줘요. 캡처 원본 가장자리에 남은 창 테두리 몇 픽셀은 object-view-box로 잘라 내요 */
 .shot-crop { aspect-ratio: 4 / 3.2; object-fit: cover; object-position: top center; object-view-box: inset(0 3% 0 3%); margin-bottom: 8px; }
@@ -349,3 +352,4 @@ body.invite-mode .hero { display: none; }
 .doc-card b { color: var(--text); }
 .todo { padding: 0 6px; border-radius: 8px; color: var(--text); background: var(--system); font-weight: 700; }
 .doc-back { text-align: center; }
+@media (max-width: 640px) { .help-steps { grid-template-columns: 1fr; gap: 12px; } }
