@@ -32,9 +32,31 @@
   --edge: 3px;
 }
 
-/* 다크: 앱 다크 팔레트 */
+/* 다크: 앱 다크 팔레트. 두 경우에 켜져요: ① 위쪽 버튼으로 다크를 골랐을 때(data-theme="dark") ② 고른 적 없고 시스템이 다크일 때. 두 블록의 값은 같아야 해요(테스트가 비교해요). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1D1B21;
+  --panel: #2F2B35;
+  --header: #252229;
+  --soft: #39343F;
+  --system: #2F2B35;
+  --border: #4D4656;
+  --divider: #413B48;
+  --text: #F3EEF8;
+  --text-2: #C8BED6;
+  --accent: #B89AE3;
+  --btn: #B89AE3;
+  --btn-text: #241A32;
+  --btn-hover: #CBB4EE;
+  --btn-pressed: #A38FC7;
+  --btn-edge: #8B78AC;
+  --paw: #3A3541;
+  --focus: #8B78AC;
+  --ok: #70D39B;
+}
+:root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #1D1B21;
     --panel: #2F2B35;
     --header: #252229;
@@ -86,6 +108,36 @@ a { color: var(--accent); }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 20px; font-weight: 800; text-decoration: none; }
 .brand img { border-radius: 12px; }
+
+/* ── 라이트·다크 그림 한 쌍(.for-light/.for-dark): 고른 모드(또는 시스템)에 맞는 쪽만 보여요 ── */
+img.for-dark { display: none; }
+:root[data-theme="dark"] .for-light { display: none; }
+:root[data-theme="dark"] .for-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .for-light { display: none; }
+  :root:not([data-theme="light"]) .for-dark { display: block; }
+}
+
+/* ── 라이트·다크 전환 버튼(해·달): 스크립트가 켜져 있을 때만 보여요. 누르면 갈 모드의 아이콘이 보여요 ── */
+.topbar-actions { display: inline-flex; align-items: center; gap: 10px; }
+.theme-toggle, .theme-inline { display: none; font: inherit; cursor: pointer; color: var(--text); background: var(--soft); border: 2px solid var(--border); }
+.js-theme .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 999px; box-shadow: 0 3px 0 var(--border); }
+.js-theme .theme-inline { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: 0 2px 0 var(--border); }
+.theme-toggle:hover, .theme-inline:hover { background: var(--system); }
+.theme-toggle:active, .theme-inline:active { transform: translateY(2px); box-shadow: none; }
+.theme-toggle:focus-visible, .theme-inline:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.theme-ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-inline .theme-ico { width: 18px; height: 18px; }
+.theme-ico.to-dark { display: inline; }
+.theme-ico.to-light { display: none; }
+:root[data-theme="dark"] .theme-ico.to-dark { display: none; }
+:root[data-theme="dark"] .theme-ico.to-light { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-ico.to-dark { display: none; }
+  :root:not([data-theme="light"]) .theme-ico.to-light { display: inline; }
+}
+.theme-hint { display: none; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--text-2); font-size: 15px; max-width: 34em; margin: 0; }
+.js-theme .theme-hint { display: flex; }
 
 /* ── 알약 버튼: 두껍고 부드러운 테두리, 누르면 살짝 내려가요 ── */
 .pill {

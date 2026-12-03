@@ -1,4 +1,4 @@
-// 냥톡 소개 페이지 동작. 서버로 아무것도 보내지 않고(요청·분석·쿠키·저장소 없음), 설정은 ../config.js 한 곳에서 읽어요.
+// 냥톡 소개 페이지 동작. 서버로 아무것도 보내지 않고(요청·분석·쿠키 없음, 브라우저 저장소에는 라이트·다크 선택 하나만 둬요), 설정은 ../config.js 한 곳에서 읽어요.
 // 읽는 설정: DOWNLOAD_URL, VERSION_LABEL, SIZE_LABEL, APP_SCHEME (config.js의 전역 const)
 (function () {
   "use strict";
@@ -68,6 +68,40 @@
     for (var t = 0; t < targets.length; t += 1) observer.observe(targets[t]);
     root.classList.add("reveal-ready");
   }
+
+  // 라이트·다크 전환: 처음엔 시스템 설정을 따르고, 버튼을 누르면 고른 모드를 브라우저 저장소에 저장해요(boot.js가 다음 방문 때 먼저 적용해요).
+  // 버튼은 위쪽 줄과 첫 화면 안내에 있고, 둘 다 같이 바뀌어요. 라벨은 "누르면 갈 모드"예요.
+  var themeButtons = document.querySelectorAll("[data-theme-toggle]");
+  var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function currentTheme() {
+    var set = root.getAttribute("data-theme");
+    if (set === "light" || set === "dark") return set;
+    return darkQuery && darkQuery.matches ? "dark" : "light";
+  }
+  function paintThemeButtons() {
+    var dark = currentTheme() === "dark";
+    var label = dark ? "라이트 모드로" : "다크 모드로";
+    for (var b = 0; b < themeButtons.length; b += 1) {
+      themeButtons[b].setAttribute("aria-label", label);
+      var text = themeButtons[b].querySelector("[data-theme-label]");
+      if (text) text.textContent = dark ? "라이트로 보기" : "다크로 보기";
+    }
+    var colors = document.querySelectorAll('meta[name="theme-color"]');
+    for (var m = 0; m < colors.length; m += 1) {
+      colors[m].removeAttribute("media");
+      colors[m].setAttribute("content", dark ? "#1D1B21" : "#F0E6D8");
+    }
+  }
+  for (var tb = 0; tb < themeButtons.length; tb += 1) {
+    themeButtons[tb].addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { window.localStorage.setItem("nyangtalk-theme", next); } catch (error) { /* 저장이 안 돼도 이번 방문에는 바뀌어요 */ }
+      paintThemeButtons();
+    });
+  }
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", function () { if (!root.getAttribute("data-theme")) paintThemeButtons(); });
+  paintThemeButtons();
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
