@@ -89,7 +89,7 @@
     var colors = document.querySelectorAll('meta[name="theme-color"]');
     for (var m = 0; m < colors.length; m += 1) {
       colors[m].removeAttribute("media");
-      colors[m].setAttribute("content", dark ? "#1D1B21" : "#F0E6D8");
+      colors[m].setAttribute("content", dark ? "#1D1B21" : "#F3EEFB");
     }
   }
   for (var tb = 0; tb < themeButtons.length; tb += 1) {

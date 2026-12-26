@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- 외부 주소 없음: 글꼴·이미지 모두 이 폴더 안 파일만 써요. 쿠키·분석·추적 없음. 스크립트도 없어요. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- 외부 주소 없음: 글꼴·이미지 모두 이 폴더 안 파일만 써요. 쿠키·분석·추적 없음. 스크립트는 라이트·다크 모드를 맞추는 boot.js와 퍼가기를 막는 guard.js뿐이에요. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F0E6D8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#F3EEFB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1D1B21" media="(prefers-color-scheme: dark)">
   <title>개인정보처리방침 · 냥톡 (초안)</title>
   <meta name="description" content="냥톡이 어떤 정보를 받고, 어디에 쓰고, 어떻게 보관하는지 적은 개인정보처리방침 초안이에요.">
   <link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
-  <link rel="stylesheet" href="../css/style.css?v=0.1.6">
+  <link rel="stylesheet" href="../css/style.css?v=0.1.6b">
+  <script src="../js/boot.js?v=0.1.6b"></script>
+  <script src="../js/guard.js?v=0.1.6b" defer></script>
 </head>
 <body>
   <header class="topbar">

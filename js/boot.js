@@ -10,6 +10,20 @@
     var saved = window.localStorage.getItem("nyangtalk-theme");
     if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
   } catch (error) { /* 저장소 접근이 막혀 있으면 시스템 설정을 따라요 */ }
+  // 목록 사이트(nyang-programs) 안에서 열리면 그쪽 메뉴에서 고른 모드를 따라요: 처음에는 주소의 ?theme=, 그 뒤에는 메시지로 받아요.
+  function follow(theme) {
+    if (theme !== "light" && theme !== "dark") return;
+    root.setAttribute("data-theme", theme);
+    try { window.localStorage.setItem("nyangtalk-theme", theme); } catch (error) { /* 저장이 안 돼도 이번에는 바뀌어요 */ }
+  }
+  if (window.self !== window.top) {
+    root.classList.add("in-menu");
+    // 다른 사이트에 끼워 넣으면 내용을 보여 주지 않아요. GitHub Pages는 보안 헤더(frame-ancestors)를 못 붙여서 여기서 확인해요.
+    var hosts = window.location.ancestorOrigins;
+    if (hosts && hosts.length && hosts[0] !== "https://nyang-programs.vercel.app") root.hidden = true;
+    follow(new URLSearchParams(window.location.search).get("theme"));
+    window.addEventListener("message", function (event) { if (event.source === window.parent && event.data) follow(event.data.theme); });
+  }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;
   root.classList.add("reveal");
