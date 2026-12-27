@@ -133,6 +133,9 @@ img.for-dark { display: none; }
 }
 
 /* ── [참고] 버튼과 Windows 보호 창 안내 대화 상자: 스크립트가 켜져 있을 때만 보여요 ── */
+.notes { margin-top: 20px; padding: 14px 18px; max-width: 30em; border-radius: 16px; background: var(--panel); font-size: 15px; line-height: 1.65; }
+.notes b { display: block; margin-bottom: 4px; }
+.notes ul { margin: 0; padding-left: 18px; list-style: disc; color: var(--text-2); }
 .help-line { display: none; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--text-2); font-size: 15px; max-width: 34em; margin: 0; }
 .js-theme .help-line { display: flex; }
 .js-theme .help-open { display: inline-flex; }

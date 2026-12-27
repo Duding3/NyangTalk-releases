@@ -12,5 +12,9 @@ const DOWNLOAD_URL = "https://github.com/Duding3/NyangTalk-releases/releases/lat
 const VERSION_LABEL = "버전 0.1.8";
 const SIZE_LABEL = "약 116MB";
 
+// 릴리즈노트(새 버전을 올릴 때 바뀐 점을 2~3줄 적어요). version이 위 VERSION_LABEL과 다르거나 lines가 비어 있으면 상자가 안 보여요.
+// 예: { version: "버전 0.1.9", lines: ["새 기능을 한 줄로", "고친 문제를 한 줄로"] }
+const RELEASE_NOTES = { version: "", lines: [] };
+
 // 앱 열기 주소. 정식판은 nyangtalk://, 시험판은 nyangtalk-test:// 예요(같은 PC에 둘이 있어도 서로 가로채지 않아요).
 const APP_SCHEME = "nyangtalk";

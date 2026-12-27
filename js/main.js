@@ -1,5 +1,5 @@
 // 냥톡 소개 페이지 동작. 서버로 아무것도 보내지 않고(요청·분석·쿠키 없음, 브라우저 저장소에는 라이트·다크 선택 하나만 둬요), 설정은 ../config.js 한 곳에서 읽어요.
-// 읽는 설정: DOWNLOAD_URL, VERSION_LABEL, SIZE_LABEL, APP_SCHEME (config.js의 전역 const)
+// 읽는 설정: DOWNLOAD_URL, VERSION_LABEL, SIZE_LABEL, RELEASE_NOTES, APP_SCHEME (config.js의 전역 const)
 (function () {
   "use strict";
 
@@ -30,7 +30,18 @@
   var downloadLinks = document.querySelectorAll("[data-download]");
   for (var i = 0; i < downloadLinks.length; i += 1) downloadLinks[i].setAttribute("href", DOWNLOAD_URL);
   var meta = byId("download-meta");
-  if (meta) meta.textContent = VERSION_LABEL + " · " + SIZE_LABEL + " · Windows 10/11";
+  var notes = byId("notes");
+  var hasNotes = !!notes && RELEASE_NOTES.version === VERSION_LABEL && RELEASE_NOTES.lines.length > 0;
+  if (hasNotes) {
+    notes.querySelector("b").textContent = VERSION_LABEL + "에서 바뀐 점";
+    RELEASE_NOTES.lines.forEach(function (line) {
+      var item = document.createElement("li");
+      item.textContent = line;
+      notes.querySelector("ul").appendChild(item);
+    });
+    notes.hidden = false;
+  }
+  if (meta) meta.textContent = (hasNotes ? "" : VERSION_LABEL + " · ") + SIZE_LABEL + " · Windows 10/11";
 
   // 초대장 화면
   var invite = readInvite(window.location.hash);
